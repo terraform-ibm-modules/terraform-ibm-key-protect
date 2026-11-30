@@ -57,14 +57,19 @@ variable "plan" {
       ) ||
 
       (var.plan == "dedicated" && var.connector_id == null &&
-        contains(["us-south", "eu-de", "us-east"], var.region)
+        contains(["us-south", "eu-de", "us-east", "eu-gb"], var.region)
       ) ||
 
       (var.plan == "dedicated" && var.connector_id != null &&
         contains(["us-south", "eu-gb"], var.region)
       )
     )
-    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east, or us-south, eu-gb when `connector_id` is set (hybrid)."
+    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east, eu-gb. Hybrid dedicated (with connector_id) supports: us-south, eu-gb."
+  }
+
+  validation {
+    condition     = var.connector_id == null || var.plan == "dedicated"
+    error_message = "`connector_id` can only be set when `plan` is `dedicated`."
   }
 }
 
@@ -159,6 +164,6 @@ variable "cbr_rules" {
 
 variable "connector_id" {
   type        = string
-  description = "connector_id"
+  description = "Optional ID of the IBM Satellite connector used to link the Key Protect instance to on-premises infrastructure via IBM Satellite. Can only be set when `plan` is `dedicated`. When provided, a single-tenant hybrid (KPD Hybrid) instance is provisioned instead of a standard dedicated instance. Supported regions when set: us-south, eu-gb."
   default     = null
 }
