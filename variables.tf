@@ -57,14 +57,14 @@ variable "plan" {
       ) ||
 
       (var.plan == "dedicated" && var.connector_id == null &&
-        contains(["us-south", "eu-de", "us-east", "eu-gb"], var.region)
+        contains(["us-south", "eu-de", "us-east", "eu-gb", "eu-es", "eu-fr2"], var.region)
       ) ||
 
       (var.plan == "dedicated" && var.connector_id != null &&
-        contains(["us-south", "eu-gb"], var.region)
+        contains(["eu-fr2", "us-south"], var.region)
       )
     )
-    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east, eu-gb. Hybrid dedicated (with connector_id) supports: us-south, eu-gb."
+    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east, eu-gb, eu-es, eu-fr2. Hybrid dedicated (with connector_id) supports: eu-fr2, us-south."
   }
 
   validation {
