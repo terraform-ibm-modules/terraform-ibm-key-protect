@@ -164,6 +164,6 @@ variable "cbr_rules" {
 
 variable "connector_id" {
   type        = string
-  description = "Optional ID of the IBM Satellite connector used to link the Key Protect instance to on-premises infrastructure via IBM Satellite. Can only be set when `plan` is `dedicated`. When provided, a single-tenant hybrid (KPD Hybrid) instance is provisioned instead of a standard dedicated instance. Supported regions when set: us-south, eu-gb."
+  description = "Optional ID of the IBM connector used to link the Key Protect instance to on-premises infrastructure via IBM. Can only be set when `plan` is `dedicated`. When provided, a single-tenant hybrid (KPD Hybrid) instance is provisioned instead of a standard dedicated instance. Supported regions when set: us-south, eu-gb."
   default     = null
 }
