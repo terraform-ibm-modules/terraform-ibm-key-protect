@@ -56,11 +56,20 @@ variable "plan" {
         contains(["us-south", "eu-de", "jp-tok"], var.region)
       ) ||
 
-      (var.plan == "dedicated" &&
-        contains(["us-south", "eu-de", "us-east"], var.region)
+      (var.plan == "dedicated" && var.connector_id == null &&
+        contains(["us-south", "eu-de", "us-east", "eu-gb", "eu-es", "eu-fr2"], var.region)
+      ) ||
+
+      (var.plan == "dedicated" && var.connector_id != null &&
+        contains(["eu-gb", "eu-fr2", "us-south"], var.region)
       )
     )
-    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east."
+    error_message = "Invalid plan/region combination. 'cross-region-resiliency' supports: us-south, eu-de, jp-tok. 'dedicated' supports: us-south, eu-de, us-east, eu-gb, eu-es, eu-fr2. Hybrid dedicated (with connector_id) supports: eu-fr2, us-south."
+  }
+
+  validation {
+    condition     = var.connector_id == null || var.plan == "dedicated"
+    error_message = "`connector_id` can only be set when `plan` is `dedicated`."
   }
 }
 
@@ -151,4 +160,10 @@ variable "cbr_rules" {
     condition     = length(var.cbr_rules) <= 1
     error_message = "Only one CBR rule is allowed."
   }
+}
+
+variable "connector_id" {
+  type        = string
+  description = "Optional ID of the IBM connector used to link the Key Protect instance to on-premises infrastructure via IBM. Can only be set when `plan` is `dedicated`. When provided, a single-tenant hybrid (KPD Hybrid) instance is provisioned instead of a standard dedicated instance. Supported regions when set: us-south, eu-gb."
+  default     = null
 }

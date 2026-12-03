@@ -31,3 +31,9 @@ variable "access_tags" {
   description = "Optional list of access management tags to add to the Key Protect instance"
   default     = []
 }
+
+variable "connector_id" {
+  type        = string
+  description = "Optional ID of the IBM connector. When set, a hybrid Key Protect instance is provisioned instead of a standard dedicated instance."
+  default     = null
+}
