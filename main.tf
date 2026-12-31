@@ -31,7 +31,12 @@ resource "ibm_resource_instance" "dedicated_key_protect_instance" {
   plan              = "dedicated"
   location          = var.region
   tags              = var.resource_tags
-  parameters        = var.connector_id != null ? { connector_id : var.connector_id } : null
+  parameters = var.connector_id != null ? {
+    allowed_network : var.allowed_network
+    connector_id : var.connector_id
+    } : {
+    allowed_network : var.allowed_network
+  }
 }
 
 ##############################################################################

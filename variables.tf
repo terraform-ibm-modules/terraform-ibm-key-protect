@@ -29,7 +29,7 @@ variable "resource_tags" {
 
 variable "allowed_network" {
   type        = string
-  description = "Types of the allowed networks to be set for the Key Protect instance. Possible values are 'private-only' or 'public-and-private'. This can be set for only 'tiered-pricing' and 'cross-region-resiliency' plans."
+  description = "Types of the allowed networks to be set for the Key Protect instance. Possible values are 'private-only' or 'public-and-private'."
   default     = "public-and-private"
 
   validation {
